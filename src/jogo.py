@@ -6,6 +6,7 @@ import pygame
 from src import config as c
 from src import funcoes as f
 from src.dados import carregar_recorde, salvar_recorde
+from src.audio import carregar_sons, tocar_eventos
 from src.visual import desenhar
 
 
@@ -226,11 +227,17 @@ def executar_jogo():
         fontes = {nome: pygame.font.Font(None, tamanho) for nome, tamanho in
                   (("pequena", 19), ("normal", 25), ("media", 34), ("grande", 66))}
         recorde = carregar_recorde(c.CAMINHO_RECORDE)
+        sons = carregar_sons()
+        silenciado = False
         partida = novo_jogo("menu")
         rodando = True
         while rodando:
             delta = relogio.tick(c.FPS) / 1000
             for evento in pygame.event.get():
+                if evento.type == pygame.KEYDOWN and evento.key == pygame.K_m:
+                    silenciado = not silenciado
+                    if pygame.mixer.get_init():
+                        pygame.mixer.stop()
                 partida, continuar = processar_evento(partida, evento)
                 rodando = rodando and continuar
             if not rodando:
@@ -242,7 +249,8 @@ def executar_jogo():
                     recorde = partida["pontos"]
                     if not salvar_recorde(c.CAMINHO_RECORDE, recorde):
                         partida["aviso"] = "Recorde só nesta sessão: não foi possível salvar."
-            partida["sons"].clear()
+            tocar_eventos(sons, partida["sons"], silenciado)
+            partida["som_status"] = "indisponível" if not sons else ("mudo" if silenciado else "ligado")
             desenhar(tela, partida, fontes, recorde)
             pygame.display.flip()
     finally:
