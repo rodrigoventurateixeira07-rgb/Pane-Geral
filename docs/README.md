@@ -1,13 +1,6 @@
-# Documentacao
+# Documentação
 
-Esta pasta concentra documentos de planejamento e apoio ao projeto.
-
-## Arquivos
-
-- `proposta.md`: proposta inicial do jogo Pane Geral.
-
-## Sugestoes de uso
-
-- Registre decisoes importantes do projeto.
-- Documente mudancas de escopo.
-- Mantenha historico de ideias e melhorias planejadas.
+- `proposta.md`: proposta atualizada para o comportamento final.
+- `testes.md`: validação realizada e roteiro de conferência manual.
+- `apresentacao.md`: roteiro para a demonstração acadêmica.
+- `creditos.md`: referências técnicas, recursos e auxílio de ferramentas.

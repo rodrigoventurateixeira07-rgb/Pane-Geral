@@ -1,9 +1,3 @@
 # Fontes
 
-Armazene aqui as fontes utilizadas no jogo (ex.: `.ttf`, `.otf`).
-
-## Recomendações
-
-- Use no maximo 1 a 2 fontes para manter consistencia visual.
-- Verifique licenca de uso antes de adicionar fontes externas.
-- Nomeie os arquivos de forma clara (ex.: `fonte_titulo.ttf`).
+A interface usa `pygame.font.Font(None, tamanho)`, fonte padrão distribuída com Pygame. Esta pasta não precisa conter fontes adicionais.

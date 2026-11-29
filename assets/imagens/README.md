@@ -1,13 +1,3 @@
 # Imagens
 
-Pasta destinada a sprites, fundos, icones e outros elementos visuais.
-
-## Conteudo atual
-
-- `spritesheet.bmp`: spritesheet base do template.
-
-## Recomendações
-
-- Separe imagens por tema quando o projeto crescer.
-- Mantenha dimensoes e padroes consistentes para facilitar colisao e animacao.
-- Prefira formatos com transparencia quando necessario (ex.: `.png`).
+`spritesheet.bmp` é um arquivo herdado do template recebido. O jogo final não o carrega. Técnico, robôs, cenário e interface são desenhados por `src/visual.py`, sem sprites externos. Não foi atribuída autoria própria ao bitmap herdado.

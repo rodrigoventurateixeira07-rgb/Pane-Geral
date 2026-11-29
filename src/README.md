@@ -1,15 +1,3 @@
-# Código-fonte (`src`)
+# Código
 
-Esta pasta contém os módulos principais do jogo.
-
-## Arquivos
-
-- `jogo.py`: loop principal, eventos, atualização e renderização.
-- `config.py`: constantes globais (tela, cores, caminhos, FPS).
-- `funcoes.py`: funções auxiliares de regra e lógica.
-- `sprites.py`: carregamento e recorte de spritesheet.
-- `dados.py`: leitura e gravação de dados (recorde/ranking).
-
-## Dica de evolução
-
-Quando o projeto crescer, mantenha módulos pequenos e separados por responsabilidade.
+`jogo.py` reúne estados, eventos e regras espaciais. `funcoes.py` contém cálculos independentes de Pygame. `config.py` centraliza parâmetros e caminhos. `visual.py` desenha as telas; `audio.py` carrega e toca sons; `dados.py` lê e salva o recorde. A entrada é `main.py`, na raiz.

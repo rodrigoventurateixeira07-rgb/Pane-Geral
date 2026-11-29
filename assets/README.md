@@ -1,15 +1,5 @@
-# Assets
+# Recursos
 
-Esta pasta centraliza os recursos visuais e sonoros do jogo.
+Os desenhos são feitos em `src/visual.py`. A fonte padrão vem do Pygame. Os seis arquivos WAV em `sons/` são sintetizados por `scripts/gerar_sons.py`.
 
-## Organização
-
-- `imagens/`: sprites, fundos e ícones.
-- `sons/`: efeitos sonoros e músicas.
-- `fontes/`: fontes tipográficas customizadas.
-
-## Boas práticas
-
-- Use nomes de arquivo descritivos e sem espaços.
-- Prefira formatos leves (`.png`, `.ogg`, `.wav`, `.ttf`).
-- Registre a origem dos assets utilizados (quando externos).
+Não são necessários downloads de imagens, fontes ou sons para jogar. O bitmap herdado em `imagens/` permanece na base, mas não é usado. Consulte `docs/creditos.md`.

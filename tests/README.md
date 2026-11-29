@@ -1,18 +1,11 @@
 # Testes
 
-Esta pasta contem testes automatizados do projeto.
+Na raiz do projeto, com Pygame instalado:
 
-## Arquivos
-
-- `test_logica.py`: valida funcoes puras de logica em `src/funcoes.py`.
-
-## Como executar
-
-```bash
-python -m pytest
+```powershell
+python -m unittest discover -s tests -v
 ```
 
-## Boas praticas
+São 44 casos. Os testes gráficos usam vídeo e áudio virtuais e não abrem uma janela interativa. Os arquivos temporários de recorde ficam isolados; o recorde pessoal não é alterado. A suíte também funciona com `python -m pytest -q` após instalar `requirements-dev.txt`.
 
-- Crie testes para toda regra de pontuacao, vidas e condicoes de fim de jogo.
-- Prefira funcoes pequenas e testaveis no modulo `src/funcoes.py`.
+Veja `docs/testes.md` para cobertura, limites da verificação e roteiro manual.

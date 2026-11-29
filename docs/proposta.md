@@ -1,114 +1,70 @@
-# Proposta Inicial do Jogo — Pane Geral
+# Proposta final — Pane Geral
 
-## 1. Nome provisório do jogo
+## Identificação
 
-**Nome:** Pane Geral
+Disciplina: Introdução a Algoritmos/Programação. Entrega 3: versão final, com prazo informado de 29/11/2026. Apresentação e demonstração: semana de 30/11/2026, conforme dia e horário definidos pela equipe docente.
 
-O nome faz referência tanto às falhas que tomam conta da fábrica quanto ao problema central do jogo: um sistema automatizado que nem sempre consegue distinguir corretamente uma ameaça.
+Integrantes: Rodrigo Ventura, Daniel Costa, Daniel Viana e Felipe Custodio.
 
-## 2. Integrantes do grupo
+## Conceito e objetivo
 
-- Rodrigo Ventura
-- Daniel Costa
-- Daniel Viana
-- Felipe Custodio
+Arcade de ação e sobrevivência em uma fábrica automatizada, com visão superior. O jogador controla um técnico e deve sobreviver a 60 segundos de tempo ativo com pelo menos uma das três vidas. A pontuação recompensa neutralizar hostis e penaliza atingir manutenção inocente.
 
-## 3. Tema escolhido
+O nome Pane Geral reúne a pane da fábrica e a falha dos alertas automatizados. O objetivo acadêmico é aplicar funções, condicionais, laços, listas, dicionários, arquivos e testes em um ciclo completo de jogo.
 
-**Tema:** Inteligência artificial responsável: confiabilidade de sistemas de classificação automatizada e necessidade de supervisão humana.
+## Integração verificável do tema
 
-**Como esse tema se relaciona com o jogo?**
+Tema: confiabilidade de decisões automatizadas e supervisão humana.
 
-O sistema de segurança da fábrica usa uma classificação automatizada para marcar robôs como hostis ou inocentes, mas pode cometer erros. O jogador precisa observar os robôs antes de atirar, pois atingir um robô inocente reduz a pontuação. Assim, a falha da IA interfere diretamente nas decisões, regras e resultados da partida, mostrando que decisões automatizadas não devem ser aceitas sem análise humana.
+Cada robô recebe um tipo real e um rótulo gerado por `classificar_robo`. Com chance de acerto configurada em 0,75, a função mantém ou inverte o tipo. Isso representa erros de classificação, incluindo falso positivo (inocente marcado como ameaça) e falso negativo (hostil marcado como seguro).
 
-**Uso responsável e reflexão proposta:**
+O tipo real determina cor, símbolo, movimento, dano e pontuação. O rótulo é apenas uma informação de apoio. Assim, confiar cegamente no rótulo pode tirar pontos ou expor o jogador ao hostil. O resultado mostra o desempenho do jogador e a taxa real de acerto dos rótulos.
 
-O jogo não apresenta a IA como infalível nem incentiva a delegação total de decisões a ela. A classificação serve como apoio, enquanto a decisão final cabe ao jogador. A proposta busca provocar uma reflexão sobre falsos positivos, consequências de classificações incorretas, transparência, responsabilidade e a importância de supervisão humana em sistemas automatizados.
+Trata-se de simulação probabilística de um classificador, sem treinamento, inferência de modelo ou serviços externos. A probabilidade configurada não garante exatamente 75% de acerto em cada rodada.
 
-## 4. Tipo de jogo
+Para verificar na demonstração: observe um corpo verde com `IA: AMEAÇA` ou um corpo vermelho com `IA: SEGURO`, compare o comportamento e mostre a consequência de um disparo. Como os rótulos são aleatórios, um exemplo específico pode exigir outra rodada. Os testes determinísticos cobrem ambos os erros sem depender de sorte.
 
-**Tipo escolhido:** Jogo arcade de ação e sobrevivência com visão superior (top-down).
+## Regras implementadas
 
-## 5. Descrição geral do jogo
+1. Uma arena de 960 × 640, com HUD separado da área de movimento.
+2. Movimento por WASD ou setas, limitado à arena; a diagonal tem a mesma velocidade total.
+3. Mira pelo mouse e disparos por clique, com intervalo mínimo de 0,2 segundo.
+4. Hostis vermelhos com X perseguem o técnico; acertá-los soma 10 pontos.
+5. Inocentes verdes com + circulam; acertá-los desconta 10 pontos, permitindo placar negativo.
+6. Colisão com hostil retira uma vida e remove esse robô. A proteção dura 1,2 segundo.
+7. Robôs surgem nas bordas, afastados do jogador, a cada 1,4 segundo de tempo ativo.
+8. O classificador acerta com probabilidade de 75% por robô.
+9. Sobreviver aos 60 segundos vence; zerar vidas perde. Derrota tem prioridade no mesmo quadro.
+10. P pausa; perder o foco da janela também pausa. Tempo e movimento ficam congelados.
+11. R ou Enter reiniciam depois do resultado, zerando a rodada e preservando o recorde.
+12. Esc ou o fechamento da janela encerram a aplicação.
 
-Pane Geral acontece em uma fábrica automatizada que entrou em estado de emergência. O jogador controla um técnico visto de cima, deslocando-se pelo chão da fábrica enquanto robôs aparecem e circulam pelo cenário. Alguns são hostis e atacam o técnico; outros são robôs de manutenção inocentes. Um sistema automático tenta classificá-los, mas seus alertas podem estar errados. O jogador deve sobreviver, evitar ataques e disparar apenas contra ameaças reais.
+## Desempenho e persistência
 
-## 6. Objetivo do jogador
+HUD: pontos, vidas, tempo, barra de progresso e recorde. Resultado: hostis neutralizados, inocentes atingidos, precisão de tiros, decisões corretas e classificações corretas da IA, além do tempo sobrevivido.
 
-Sobreviver por 60 segundos com pelo menos uma vida, neutralizando robôs hostis para obter a maior pontuação possível e evitando atingir robôs inocentes.
+Precisão = total de robôs atingidos / disparos. Decisões corretas = hostis atingidos / total atingido. Acerto da IA = classificações corretas / total de robôs gerados. A interface informa a falta de amostras e não divide por zero.
 
-## 7. Regras principais
+Recorde em arquivo texto, atualizado no encerramento de rodadas concluídas. Arquivo ausente, vazio, negativo ou inválido não impede abrir o jogo. Erro de escrita mantém a pontuação na sessão e exibe aviso.
 
-1. O jogador começa cada partida com três vidas e pode se mover em quatro direções.
-2. A partida tem duração máxima de 60 segundos.
-3. Acertar um robô hostil soma pontos; acertar um robô inocente desconta pontos.
-4. O sistema de classificação exibe uma indicação sobre cada robô, mas essa indicação pode estar incorreta, exigindo atenção e julgamento do jogador.
-5. Encostar em um robô hostil ou ser atingido por seu ataque retira uma vida; a partida termina se as três vidas forem perdidas.
+## Estrutura e recursos
 
-## 8. Condição de vitória
+Código organizado em entrada, configuração, regras, jogo, desenho, áudio e persistência. O estado da rodada usa dicionários e listas. Desenhos próprios utilizam primitivas do Pygame, e a fonte é a padrão da biblioteca. Seis sons são sintetizados pelo script entregue, sem download de assets.
 
-O jogador conclui e vence a rodada ao permanecer vivo até o cronômetro chegar a zero. A pontuação final representa seu desempenho, premiando ameaças neutralizadas e decisões cuidadosas.
+Os testes incluem regras puras e integração com vídeo/áudio virtuais. Fontes, recursos herdados e auxílio de ferramentas estão registrados em [creditos.md](creditos.md).
 
-## 9. Condição de derrota ou encerramento
+## Evolução em relação à versão parcial
 
-A derrota ocorre quando o jogador perde as três vidas antes do fim dos 60 segundos. A partida também pode ser encerrada voluntariamente pela tecla Esc ou ao fechar a janela.
+- Menu com objetivo, controles e legenda; pausa manual e automática.
+- Proteção após dano e criação de robôs longe do jogador.
+- Posições fracionárias do jogador, preservando a velocidade do movimento.
+- Arena separada do HUD e rótulos legíveis nas bordas.
+- Cor e símbolo para distinguir tipos; técnico com mira e proteção visível.
+- Resumo final com métricas do jogador e do classificador.
+- Efeitos sonoros, opção de silenciar e continuidade sem áudio.
+- Recorde tolerante a falhas e sem gravação a cada novo ponto.
+- Documentação final, inicializador para Windows e testes ampliados.
 
-## 10. Elementos previstos no jogo
+## Limites da versão
 
-- **Personagem ou elemento principal:** técnico da fábrica controlado pelo jogador, visto de cima.
-- **Obstáculos ou desafios:** robôs hostis, ataques, movimentação dos robôs, limites do cenário e alertas automatizados falíveis.
-- **Itens ou objetos de interação:** projéteis disparados pelo técnico e sinais visuais de classificação; itens de recuperação ficam fora do escopo mínimo.
-- **Pontuação, vidas, tempo ou progresso:** pontuação por decisões, três vidas e cronômetro regressivo de 60 segundos.
-- **Personagens não hostis:** robôs de manutenção inocentes, que não devem ser atingidos.
-
-## 11. Controles previstos
-
-- **W, A, S e D ou setas direcionais:** mover o técnico para cima, esquerda, baixo e direita.
-- **Mouse:** apontar a direção do disparo.
-- **Botão esquerdo do mouse:** atirar.
-- **Esc:** sair da partida.
-
-## 12. Organização inicial do código
-
-- `main.py`: ponto de entrada do programa.
-- `src/jogo.py`: loop principal, eventos, atualização dos estados e desenho da tela.
-- `src/config.py`: dimensões, cores, FPS, título e caminhos usados no projeto.
-- `src/funcoes.py`: regras e funções auxiliares testáveis, como pontuação, dano, tempo e fim de jogo.
-- `src/sprites.py`: carregamento e preparação das imagens.
-- `src/dados.py`: leitura e gravação do recorde ou ranking.
-- `assets/`: imagens, fontes e sons.
-- `data/`: arquivos de pontuação persistente.
-- `tests/`: testes das regras principais.
-
-Essa estrutura poderá receber funções ou módulos adicionais somente quando forem necessários, mantendo cada arquivo com uma responsabilidade clara.
-
-## 13. Recursos previstos
-
-- Python e biblioteca Pygame.
-- Sprites simples para o técnico, robô hostil, robô inocente, projéteis e cenário industrial.
-- Fonte legível para pontuação, vidas, cronômetro e mensagens do sistema.
-- Efeitos sonoros curtos para disparo, acerto, dano e fim de partida, caso haja tempo.
-- Arquivo de texto para armazenar recorde ou ranking local.
-- GitHub para versionamento e colaboração do grupo.
-
-Todos os recursos externos eventualmente utilizados terão sua origem e licença registradas. O grupo dará preferência a recursos próprios, livres ou disponibilizados pelo professor.
-
-## 14. Principais dificuldades esperadas
-
-1. Programar disparos, colisões e movimentação de vários robôs sem tornar o código confuso.
-2. Criar uma classificação falível que seja compreensível e equilibrada, sem parecer aleatória demais para o jogador.
-3. Controlar corretamente o cronômetro, as três vidas, a pontuação e as condições de encerramento.
-
-## 15. Escopo mínimo para a entrega final
-
-A versão mínima terá uma única arena vista de cima, um técnico que se move e atira, dois tipos visuais de robô (hostil e inocente), classificação automática ocasionalmente incorreta, pontuação, três vidas e cronômetro de 60 segundos. Robôs hostis causarão dano, enquanto disparos em inocentes retirarão pontos. Haverá telas ou mensagens simples de vitória e derrota e o jogo poderá ser reiniciado. O foco será uma rodada curta, completa e funcional, sem fases, narrativa extensa ou sistemas complexos.
-
-## 16. Possíveis melhorias, caso haja tempo
-
-1. Adicionar menu inicial, tutorial curto, efeitos sonoros e animações.
-2. Incluir níveis de dificuldade, novos padrões de movimento e diferentes taxas de erro da classificação.
-3. Criar ranking local e uma tela final com resumo de acertos, falsos positivos e robôs inocentes preservados.
-
-## 17. Declaração de originalidade
-
-Declaramos que Pane Geral é uma proposta original desenvolvida pelo grupo para a disciplina. O conceito, as regras, a integração do tema de inteligência artificial e o código serão produzidos pelos integrantes. Caso sejam utilizados recursos, referências ou trechos permitidos de terceiros, suas fontes e licenças serão identificadas, e o grupo compreenderá e será capaz de explicar todo o conteúdo entregue.
+Uma arena e dois tipos de robô. Não há tiros dos inimigos, fases adicionais, itens de cura, cadastro, ranking de nomes ou multiplayer. O dano vem de contato com hostis. O visual usa desenhos geométricos próprios; não há animações ou sprites de terceiros. A atualização por quadro tem limite de 50 ms para evitar saltos em travamentos, podendo desacelerar o tempo ativo em máquinas muito lentas.
